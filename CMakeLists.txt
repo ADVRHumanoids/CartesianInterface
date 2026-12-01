@@ -13,6 +13,7 @@ find_package(Eigen3 REQUIRED)
 find_package(OpenSoT REQUIRED)
 find_package(ReflexxesTypeII REQUIRED)
 find_package(estimation_utils REQUIRED)
+find_package(fmt REQUIRED)
 
 
 # optional packages
@@ -28,7 +29,6 @@ if(${CARTESIO_USE_ALGLIB})
 endif()
 
 include_directories(include
-    include/${PROJECT_NAME}/external
     include/${PROJECT_NAME}/sdk
     src
     ${ReflexxesTypeII_INCLUDE_DIRS}/..
@@ -93,13 +93,11 @@ target_link_libraries(CartesianInterfaceCore
     PUBLIC
     OpenSoT::OpenSoT
     yaml-cpp
+    fmt::fmt
     PRIVATE
     ReflexxesTypeII::ReflexxesTypeII
     ${alglib_LIBRARIES}
     )
-
-target_compile_definitions(CartesianInterfaceCore
-    PUBLIC -DFMT_HEADER_ONLY=1)
 
 target_include_directories(CartesianInterfaceCore
     PUBLIC

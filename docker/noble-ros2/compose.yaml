@@ -11,3 +11,4 @@ services:
       - ../..:/home/user/test_ws/src/cartesian_interface:ro
     environment:
       - TERM=xterm-256color
+      - FOREST_JOBS
