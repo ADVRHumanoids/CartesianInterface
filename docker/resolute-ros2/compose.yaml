@@ -1,3 +1,5 @@
+name: cartesian-interface-test-resolute-ros2
+
 services:
   dev:
     build: .

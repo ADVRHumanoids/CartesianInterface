@@ -1,3 +1,5 @@
+name: cartesian-interface-test-noble-ros2
+
 services:
   dev:
     build: .
