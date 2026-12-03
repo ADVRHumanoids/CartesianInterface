@@ -273,11 +273,8 @@ TaskRos::Ptr TaskRos::MakeInstance(TaskDescription::Ptr task,
     Ptr rosapi_shared_ptr;
 
    /* Try all supported dynamic casts, from the most derived to the least derived class */
-   if(auto inter = std::dynamic_pointer_cast<InteractionTask>(task))
-   {
-       // ros_adapter = new InteractionRos(inter, context);
-   }
-   else if(auto cart = std::dynamic_pointer_cast<CartesianTask>(task))
+   /* InteractionRos is not ported: interaction tasks get the Cartesian API */
+   if(auto cart = std::dynamic_pointer_cast<CartesianTask>(task))
    {
        rosapi_shared_ptr = std::make_shared<CartesianRos>(cart, context);
    }
