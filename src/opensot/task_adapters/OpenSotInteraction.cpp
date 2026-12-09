@@ -34,7 +34,7 @@ TaskPtr OpenSotInteractionAdapter::constructTask()
         _fest = _fest_weak.lock();
         if(!_fest)
         {
-            _fest = std::make_shared<estimation_utils::ForceEstimation>(_model, 1./_ctx->getControlPeriod());
+            _fest = std::make_shared<estimation_utils::ForceEstimation>(_model, 1./_ctx->params()->getControlPeriod());
             _fest_weak = _fest;
             _fest_upd = true;
         }
