@@ -62,7 +62,7 @@ InteractionTaskImpl::InteractionTaskImpl(YAML::Node task_node,
     if(task_node["force_min"])
     {
         fmin = task_node["force_min"].as<std::vector<double>>();
-        if(inertia.size() != 6)
+        if(fmin.size() != 6)
         {
             throw std::runtime_error("'force_min' field for interaction tasks requires six values");
         }
@@ -72,7 +72,7 @@ InteractionTaskImpl::InteractionTaskImpl(YAML::Node task_node,
     if(task_node["force_max"])
     {
         fmax = task_node["force_max"].as<std::vector<double>>();
-        if(inertia.size() != 6)
+        if(fmax.size() != 6)
         {
             throw std::runtime_error("'force_max' field for interaction tasks requires six values");
         }
